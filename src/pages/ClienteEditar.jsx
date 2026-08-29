@@ -34,13 +34,25 @@ const ClienteEditar = () => {
 
   return (
     <div className={styles.pagina}>
-      <h2>✏️ Editar cliente</h2>
+      <h1 className={styles.titulo}>Editar cliente</h1>
       {/* os MESMOS 4 inputs controlados do cadastro */}
-      <input placeholder="Nome" value={nome} onChange={(e) => setNome(e.target.value)} />
-      <input placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <input placeholder="Telefone" value={telefone} onChange={(e) => setTelefone(e.target.value)} />
-      <input placeholder="Cidade" value={cidade} onChange={(e) => setCidade(e.target.value)} />
-      <button onClick={salvar}>💾 Salvar alterações</button>
+      <div className={styles.campo}>
+        <label>Nome</label>
+        <input placeholder="Nome" value={nome} onChange={(e) => setNome(e.target.value)} />
+      </div>
+      <div className={styles.campo}>
+        <label>E-mail</label>
+        <input placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
+      </div>
+      <div className={styles.campo}>
+        <label>Telefone</label>
+        <input placeholder="Telefone" value={telefone} onChange={(e) => setTelefone(e.target.value)} />
+      </div>
+      <div className={styles.campo}>
+        <label>Cidade</label>
+        <input placeholder="Cidade" value={cidade} onChange={(e) => setCidade(e.target.value)} />
+      </div>
+      <button onClick={salvar}>Salvar alterações</button>
     </div>
   )
 }

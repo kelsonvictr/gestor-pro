@@ -1,0 +1,77 @@
+.pagina {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 400px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  text-align: center;
+  color: #0f172a;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.card input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.card input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.card button {
+  height: 40px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.erro {
+  margin: 0;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.link {
+  text-align: center;
+  font-size: 13px;
+  color: #2563eb;
+  text-decoration: none;
+}

@@ -1,8 +1,66 @@
-import React from 'react'
+import { useState, useEffect } from "react"
+import axios from "axios"
+import styles from "./Fornecedores.module.css"
+import { Link } from "react-router-dom"
 
 const Fornecedores = () => {
+  const [fornecedores, setFornecedores] = useState([])
+  const [carregando, setCarregando] = useState(true)
+  const [erro, setErro] = useState(false)
+
+  const excluir = (id) => {
+    if (window.confirm("Tem certeza que quer excluir este fornecedor?")) {
+      axios.delete("http://localhost:3000/fornecedores/" + id)
+        .then(() => {
+          setFornecedores(fornecedores.filter((f) => f.id !== id))
+        })
+    }
+  }
+
+  useEffect(() => {
+    axios.get("http://localhost:3000/fornecedores")
+      .then((res) => {
+        setFornecedores(res.data)
+        setCarregando(false)
+      })
+      .catch(() => {
+        setErro(true)
+        setCarregando(false)
+      })
+  }, [])
+
+  if (carregando) { return <p>⏳ Carregando fornecedores...</p> }
+  if (erro) { return <p>😵 Não consegui falar com o servidor. Ele está de pé?</p> }
+
   return (
-    <div><h2>🚚 Fornecedores 🚧 em obras</h2></div>
+    <div className={styles.pagina}>
+      <div className={styles.cabecalho}>
+        <h1 className={styles.titulo}>Fornecedores</h1>
+        <Link to="/fornecedores/novo" className={styles.botaoNovo}>+ Novo fornecedor</Link>
+      </div>
+      <table className={styles.tabela}>
+        <thead>
+          <tr>
+            <th>Nome</th><th>CNPJ</th><th>Categoria</th><th>Telefone</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          {fornecedores.map((f) => (
+            <tr key={f.id}>
+              <td>{f.nome}</td>
+              <td>{f.cnpj}</td>
+              <td>{f.categoria}</td>
+              <td>{f.telefone}</td>
+              <td>
+                <div className={styles.acoes}>
+                  <button onClick={() => excluir(f.id)} className={styles.excluir}>Excluir</button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 

@@ -36,8 +36,10 @@ const Clientes = () => {
 
   return (
     <div className={styles.pagina}>
-      <h2>👥 Clientes</h2>
-      <Link to="/clientes/novo" className={styles.botaoNovo}>+ Novo cliente</Link>
+      <div className={styles.cabecalho}>
+        <h1 className={styles.titulo}>Clientes</h1>
+        <Link to="/clientes/novo" className={styles.botaoNovo}>+ Novo cliente</Link>
+      </div>
       <table className={styles.tabela}>
         <thead>
           <tr>
@@ -51,10 +53,12 @@ const Clientes = () => {
               <td>{c.email}</td>
               <td>{c.telefone}</td>
               <td>{c.cidade}</td>
-            <td>
-  <Link to={"/clientes/" + c.id + "/editar"}>✏️ Editar</Link>{" "}
-  <button onClick={() => excluir(c.id)}>🗑️ Excluir</button>
-</td>
+              <td>
+                <div className={styles.acoes}>
+                  <Link to={"/clientes/" + c.id + "/editar"} className={styles.editar}>Editar</Link>
+                  <button onClick={() => excluir(c.id)} className={styles.excluir}>Excluir</button>
+                </div>
+              </td>
             </tr>
           ))}
         </tbody>

@@ -61,5 +61,8 @@
       "categoria": "Periféricos"
     }
   ],
+  "usuarios": [
+  { "id": 1, "nome": "Admin", "email": "admin@gestorpro.com", "senha": "123456" }
+],
   "$schema": "./node_modules/json-server/schema.json"
 }
